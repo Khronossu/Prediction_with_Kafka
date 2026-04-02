@@ -364,6 +364,7 @@ no Kafka dependency needed for unit tests.
   route bad records to `dead_letter` table
 - Watermark must be set before any stateful aggregation — no exceptions
 - Model loaded once at job startup, broadcast to executors — never load
+
   inside a UDF
 - Checkpoint directory persisted via Docker volume — job must resume
   correctly after restart without reprocessing all events

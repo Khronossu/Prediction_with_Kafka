@@ -43,7 +43,7 @@
 
 - [x] 4.1 Write `tests/test_generator.py` — schema rejects invalid events, accepts valid ones
 - [x] 4.2 Session factory: first event is always pageview, bots have low time/scroll
-- [ ] 4.3 Run `pytest tests/test_generator.py -v` — all pass
+- [x] 4.3 Run `pytest tests/test_generator.py -v` — 24/24 passed
 
 ---
 
@@ -78,7 +78,7 @@
 
 - [x] 7.1 ~~Decide prediction target~~ — **bot detection** chosen
 - [x] 7.2 Write `spark/models/train_offline.py` — synthetic human/bot dataset, `RandomForestClassifier` pipeline, `joblib` serialize to `classifier.pkl`
-- [ ] 7.3 Run script and verify classification report — `python spark/models/train_offline.py`
+- [x] 7.3 Run script and verify classification report — 100% accuracy on held-out split (synthetic data)
 
 ---
 
@@ -90,7 +90,7 @@
 - [x] 8.2 `predict_udf` (StringType) — calls `bc_model.value.predict()`, handles nulls gracefully
 - [x] 8.3 Apply UDF in `apply_inference()`, adds `prediction` column
 - [x] 8.4 Write `tests/test_inference.py` — model loads, predicts correct labels, probabilities sensible
-- [ ] 8.5 Run `pytest tests/test_inference.py -v` — all pass
+- [x] 8.5 Run `pytest tests/test_inference.py -v` — 11/11 passed
 
 ---
 
