@@ -1,0 +1,25 @@
+# Environment
+.env
+
+# Spark
+spark/checkpoints/
+*.crc
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Models
+spark/models/*.pkl
+
+# IDE
+.idea/
+.vscode/
+*.iml
