@@ -63,7 +63,7 @@ def apply_inference(features_df: DataFrame, predict_udf) -> DataFrame:
             col("event_count"),
             col("avg_time_on_page_ms"),
             col("avg_scroll_depth"),
-            col("stddev_time_on_page"),
+            col("stddev_time"),
             col("unique_pages"),
             col("unique_categories"),
             col("max_scroll_depth"),

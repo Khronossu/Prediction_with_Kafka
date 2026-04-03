@@ -1,6 +1,6 @@
 -- Session-level features + ML prediction (Spark writes here)
 CREATE TABLE IF NOT EXISTS session_features (
-    session_id          UUID,
+    session_id          TEXT,
     window_start        TIMESTAMPTZ,
     window_end          TIMESTAMPTZ,
     event_count         INT,
