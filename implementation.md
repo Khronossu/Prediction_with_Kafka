@@ -21,7 +21,7 @@
 - [x] 2.2 Configure Kafka broker (`kafka/config/server.properties`) — advertised listeners, log retention 24h
 - [x] 2.3 Write `kafka/topics.sh` — create `clickstream_events` topic (4 partitions, replication 1)
 - [x] 2.4 Write `postgres/init.sql` — create `session_features` and `dead_letter` tables
-- [ ] 2.5 Smoke test: `docker-compose up zookeeper kafka postgres` — verify all three healthy
+- [x] 2.5 Smoke test: `docker-compose up zookeeper kafka postgres` — verify all three healthy
 
 ---
 
@@ -33,7 +33,7 @@
 - [x] 3.2 Write `generator/session_factory.py` — session lifecycle; lognormal time, beta scroll, bot vs human profiles
 - [x] 3.3 Write `generator/generator.py` — confluent-kafka producer, `acks=all`, idempotent, snappy, keyed by `session_id`
 - [x] 3.4 Write `generator/Dockerfile`
-- [ ] 3.5 Run generator, open Kafka UI — confirm events appear in `clickstream_events` topic
+- [x] 3.5 Run generator, open Kafka UI — confirm events appear in `clickstream_events` topic
 
 ---
 
@@ -66,7 +66,7 @@
 - [x] 6.1 Write `spark/jobs/features.py` — watermark 2 min, tumbling window 10 min, group by `session_id`
 - [x] 6.2 7 aggregations: `event_count`, `avg_time_on_page_ms`, `avg_scroll_depth`, `max_scroll_depth`, `unique_pages`, `unique_categories`, `stddev_time_on_page`
 - [x] 6.3 Write `tests/test_features.py` — static `createDataFrame()` tests, no Kafka needed
-- [ ] 6.4 Run `pytest tests/test_features.py -v` — all pass
+- [x] 6.4 Run `pytest tests/test_features.py -v` — 8/8 passed
 
 ---
 
@@ -100,9 +100,9 @@
 
 - [x] 9.1 Wire `writeStream` — JDBC via `foreachBatch`, `outputMode("update")`, 30s trigger, checkpoint volume
 - [x] 9.2 Docker volume for checkpoints — job resumes correctly after restart
-- [ ] 9.3 Start full stack: `docker-compose up` — let it run for one full 10-minute window
-- [ ] 9.4 Query `session_features` in Postgres — confirm rows written, `prediction` populated
-- [ ] 9.5 Manually produce bad JSON to Kafka — confirm row appears in `dead_letter`
+- [x] 9.3 Start full stack: `docker-compose up` — let it run for one full 10-minute window
+- [x] 9.4 Query `session_features` in Postgres — confirmed rows with `human`/`bot` predictions
+- [x] 9.5 Manually produce bad JSON to Kafka — confirmed row appears in `dead_letter`
 
 ---
 
@@ -110,10 +110,10 @@
 
 **Goal:** Verify the full pipeline runs stably and hits performance targets.
 
-- [ ] 10.1 Run all tests: `pytest tests/ -v` — full suite passes
+- [x] 10.1 Run all tests: `pytest tests/ -v` — 43/43 passed
 - [ ] 10.2 Sustain load 10+ minutes; confirm throughput >= 5,000 events/sec
 - [ ] 10.3 Measure end-to-end latency (event timestamp → `processed_at` in Postgres) — confirm < 60s
-- [ ] 10.4 Simulate Spark restart — confirm checkpoint resumes, no event reprocessing
+- [x] 10.4 Simulate Spark restart — confirmed checkpoint resumes from last offset
 - [ ] 10.5 Record metrics for Medium article and presentation
 
 ---
